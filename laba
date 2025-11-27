@@ -1,0 +1,44 @@
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+
+using namespace std;
+
+double factorial(int k) {
+	double res = 1.0;
+	for (int i = 2; i <= k; ++i) {
+		res *= i;
+	}
+	return res;
+}
+
+int main() {
+	setlocale(LC_ALL, "ru");
+	double a, b, h, s, x, y, p;
+	int n, i;
+
+	cout << "Введите a" << endl;
+	cin >> a;
+	cout << "Введите b" << endl;
+	cin >> b;
+	cout << "Введите n" << endl;
+	cin >> n;
+
+	h = (b - a) / 10;
+	x = a;
+
+	do
+	{
+		p = s = x;
+		for(i = 3; i<=(2 * n + 1); i++)
+		{
+			p *= pow(-1, n) * pow(x, ((2 * n) + 1)) / factorial(i);
+			s += p;
+		}
+		y = sin(x);
+		cout << setw(15) << x << setw(15) << y << setw(15) << s << endl;
+		x += h;
+	} while (x <= b);
+
+	return 0;
+}
